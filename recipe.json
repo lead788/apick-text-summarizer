@@ -1,0 +1,39 @@
+{
+  "id": "apick-text-summarizer",
+  "bin": "text-summarizer",
+  "title": "긴 글 요약기",
+  "description": "긴 글(회의록·기사·보고서) 텍스트를 읽어 핵심만 요약합니다.",
+  "usage": "<텍스트 파일|-> --yes",
+  "input": {
+    "type": "text",
+    "normalize": "text"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/llm/text_summary",
+      "params": {
+        "text": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "요약",
+      "path": [
+        "summary",
+        "result",
+        "text"
+      ]
+    },
+    {
+      "name": "원문 글자 수",
+      "path": [
+        "$input"
+      ],
+      "fmt": "len"
+    }
+  ],
+  "highCost": true
+}

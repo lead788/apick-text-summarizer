@@ -1,0 +1,29 @@
+{
+  "sampleKind": "text",
+  "sampleFile": "sample.txt",
+  "sampleText": "오늘 회의에서는 분기 매출 목표와 신규 거래처 확대 방안을 논의했다. 담당자별 일정은 다음 주까지 확정한다.\n",
+  "sampleOptions": {},
+  "mock": {
+    "/rest/llm/text_summary": {
+      "summary": "분기 매출 목표와 거래처 확대 방안을 논의했고 일정은 다음 주 확정.",
+      "cost": 100
+    }
+  },
+  "expect": {
+    "요약": "분기 매출 목표와 거래처 확대 방안을 논의했고 일정은 다음 주 확정."
+  },
+  "expectedRows": [
+    {
+      "입력값": "오늘 회의에서는 분기 매출 목표와 신규 거래처 확대 방",
+      "요약": "분기 매출 목표와 거래처 확대 방안을 논의했고 일정은 다음 주 확정.",
+      "원문 글자 수": 61,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/llm/text_summary"
+  ],
+  "expectedFirstParams": {
+    "text": "오늘 회의에서는 분기 매출 목표와 신규 거래처 확대 방안을 논의했다. 담당자별 일정은 다음 주까지 확정한다.\n"
+  }
+}
